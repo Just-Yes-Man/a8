@@ -1,0 +1,8 @@
+org/psp/regression/Main.class
+org/psp/regression/EstimateInput.class
+org/psp/regression/InputData.class
+org/psp/regression/RegressionResult.class
+org/psp/regression/RegressionCalculator.class
+org/psp/regression/ProjectData.class
+org/psp/regression/InputFileReader.class
+org/psp/regression/GaussianElimination.class

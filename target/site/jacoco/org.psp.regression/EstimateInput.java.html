@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EstimateInput.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">psp-regression</a> &gt; <a href="index.source.html" class="el_package">org.psp.regression</a> &gt; <span class="el_source">EstimateInput.java</span></div><h1>EstimateInput.java</h1><pre class="source lang-java linenums">package org.psp.regression;
+
+/** Predictor values for the project to estimate. */
+public record EstimateInput(double added, double reused, double modified) {
+<span class="fc" id="L5">    public EstimateInput {</span>
+<span class="pc bpc" id="L6" title="3 of 6 branches missed.">        if (!Double.isFinite(added) || !Double.isFinite(reused) || !Double.isFinite(modified))</span>
+<span class="nc" id="L7">            throw new IllegalArgumentException(&quot;Los valores de entrada deben ser números finitos.&quot;);</span>
+<span class="pc bpc" id="L8" title="3 of 6 branches missed.">        if (added &lt; 0 || reused &lt; 0 || modified &lt; 0)</span>
+<span class="nc" id="L9">            throw new IllegalArgumentException(&quot;LOC no puede ser negativo.&quot;);</span>
+<span class="fc" id="L10">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

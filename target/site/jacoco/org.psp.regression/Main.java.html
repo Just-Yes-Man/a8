@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">psp-regression</a> &gt; <a href="index.source.html" class="el_package">org.psp.regression</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package org.psp.regression;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.GraphicsEnvironment;
+import java.awt.AWTError;
+import java.nio.file.Path;
+
+public final class Main {
+    private Main() { }
+    public static void main(String[] args) {
+<span class="nc bnc" id="L14" title="All 2 branches missed.">        if (GraphicsEnvironment.isHeadless()) {</span>
+<span class="nc" id="L15">            System.err.println(&quot;Se requiere un entorno gráfico para abrir el selector de archivos.&quot;);</span>
+<span class="nc" id="L16">            return;</span>
+        }
+        try {
+<span class="nc" id="L19">        SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L20">            JFileChooser chooser = new JFileChooser();</span>
+<span class="nc" id="L21">            chooser.setDialogTitle(&quot;Seleccione los datos de regresión PSP 2.1&quot;);</span>
+<span class="nc" id="L22">            chooser.setFileFilter(new FileNameExtensionFilter(&quot;Archivos de texto (*.txt)&quot;, &quot;txt&quot;));</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">            if (chooser.showOpenDialog(null) != JFileChooser.APPROVE_OPTION) return;</span>
+            try {
+<span class="nc" id="L25">                InputData input = new InputFileReader().read(Path.of(chooser.getSelectedFile().toURI()));</span>
+<span class="nc" id="L26">                RegressionResult r = new RegressionCalculator().calculate(input.historical(), input.estimate());</span>
+<span class="nc" id="L27">                String output = String.format(java.util.Locale.US,</span>
+                        &quot;Regresión lineal múltiple (PSP 2.1)\n\nβ0 = %.6f\nβ1 = %.8f\nβ2 = %.8f\nβ3 = %.8f\n\nHoras proyectadas = %.4f\nIntervalo de predicción 70%% = [%.4f, %.4f]\nRango = %.4f\nGrados de libertad = %d&quot;,
+<span class="nc" id="L29">                        r.beta0(), r.beta1(), r.beta2(), r.beta3(), r.projectedHours(), r.lower(), r.upper(), r.range(), r.degreesOfFreedom());</span>
+<span class="nc" id="L30">                JOptionPane.showMessageDialog(null, output, &quot;Resultado PSP 2.1&quot;, JOptionPane.INFORMATION_MESSAGE);</span>
+<span class="nc" id="L31">            } catch (Exception ex) {</span>
+<span class="nc" id="L32">                JOptionPane.showMessageDialog(null, ex.getMessage(), &quot;No se pudo procesar el archivo&quot;, JOptionPane.ERROR_MESSAGE);</span>
+<span class="nc" id="L33">            }</span>
+<span class="nc" id="L34">        });</span>
+<span class="nc" id="L35">        } catch (AWTError error) {</span>
+<span class="nc" id="L36">            System.err.println(&quot;No se pudo iniciar la interfaz gráfica. Compruebe que haya una sesión de escritorio activa.&quot;);</span>
+<span class="nc" id="L37">        }</span>
+<span class="nc" id="L38">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

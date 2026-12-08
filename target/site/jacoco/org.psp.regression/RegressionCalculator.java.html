@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegressionCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">psp-regression</a> &gt; <a href="index.source.html" class="el_package">org.psp.regression</a> &gt; <span class="el_source">RegressionCalculator.java</span></div><h1>RegressionCalculator.java</h1><pre class="source lang-java linenums">package org.psp.regression;
+
+import org.apache.commons.math3.distribution.TDistribution;
+import java.util.List;
+
+/** Computes PSP Program 8 three-variable least-squares regression and 70% PI. */
+public final class RegressionCalculator {
+    private final GaussianElimination solver;
+<span class="fc" id="L9">    public RegressionCalculator() { this(new GaussianElimination()); }</span>
+<span class="fc" id="L10">    RegressionCalculator(GaussianElimination solver) { this.solver = solver; }</span>
+
+    public RegressionResult calculate(List&lt;ProjectData&gt; data, EstimateInput estimate) {
+<span class="pc bpc" id="L13" title="1 of 4 branches missed.">        if (data == null || data.size() &lt; 5) throw new IllegalArgumentException(&quot;Se requieren al menos 5 observaciones históricas.&quot;);</span>
+<span class="fc" id="L14">        int n = data.size();</span>
+<span class="fc" id="L15">        double[][] normal = new double[4][4];</span>
+<span class="fc" id="L16">        double[] rhs = new double[4];</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        for (ProjectData p : data) {</span>
+<span class="fc" id="L18">            double[] x = {1, p.added(), p.reused(), p.modified()};</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">            for (int r = 0; r &lt; 4; r++) {</span>
+<span class="fc" id="L20">                rhs[r] += x[r] * p.hours();</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">                for (int c = 0; c &lt; 4; c++) normal[r][c] += x[r] * x[c];</span>
+            }
+<span class="fc" id="L23">        }</span>
+<span class="fc" id="L24">        double[] b = solver.solve(normal, rhs);</span>
+<span class="fc" id="L25">        double projected = b[0] + b[1] * estimate.added() + b[2] * estimate.reused() + b[3] * estimate.modified();</span>
+<span class="fc" id="L26">        double meanA = data.stream().mapToDouble(ProjectData::added).average().orElseThrow();</span>
+<span class="fc" id="L27">        double meanR = data.stream().mapToDouble(ProjectData::reused).average().orElseThrow();</span>
+<span class="fc" id="L28">        double meanM = data.stream().mapToDouble(ProjectData::modified).average().orElseThrow();</span>
+<span class="fc" id="L29">        double ssA = data.stream().mapToDouble(p -&gt; sq(p.added() - meanA)).sum();</span>
+<span class="fc" id="L30">        double ssR = data.stream().mapToDouble(p -&gt; sq(p.reused() - meanR)).sum();</span>
+<span class="fc" id="L31">        double ssM = data.stream().mapToDouble(p -&gt; sq(p.modified() - meanM)).sum();</span>
+<span class="pc bpc" id="L32" title="3 of 6 branches missed.">        if (ssA == 0 || ssR == 0 || ssM == 0) throw new IllegalArgumentException(&quot;Cada variable histórica debe tener variación para calcular el intervalo.&quot;);</span>
+<span class="fc" id="L33">        double sse = data.stream().mapToDouble(p -&gt; sq(p.hours() - (b[0] + b[1]*p.added() + b[2]*p.reused() + b[3]*p.modified()))).sum();</span>
+<span class="fc" id="L34">        int dof = n - 4;</span>
+<span class="fc" id="L35">        double variance = sse / dof;</span>
+<span class="fc" id="L36">        double sigma = Math.sqrt(variance);</span>
+<span class="fc" id="L37">        double leverage = 1 + 1.0/n + sq(estimate.added()-meanA)/ssA + sq(estimate.reused()-meanR)/ssR + sq(estimate.modified()-meanM)/ssM;</span>
+<span class="fc" id="L38">        double t = new TDistribution(dof).inverseCumulativeProbability(0.85);</span>
+<span class="fc" id="L39">        double range = t * sigma * Math.sqrt(leverage);</span>
+<span class="fc" id="L40">        return new RegressionResult(b[0], b[1], b[2], b[3], projected, variance, sigma, t, range, projected-range, projected+range, dof);</span>
+    }
+<span class="fc" id="L42">    private static double sq(double x) { return x*x; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
