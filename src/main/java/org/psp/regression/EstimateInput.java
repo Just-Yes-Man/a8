@@ -1,6 +1,5 @@
 package org.psp.regression;
 
-/** Predictor values for the project to estimate. */
 public record EstimateInput(double added, double reused, double modified) {
     public EstimateInput {
         if (!Double.isFinite(added) || !Double.isFinite(reused) || !Double.isFinite(modified))
