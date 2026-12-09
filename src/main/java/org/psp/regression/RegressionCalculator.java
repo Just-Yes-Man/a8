@@ -3,7 +3,7 @@ package org.psp.regression;
 import org.apache.commons.math3.distribution.TDistribution;
 import java.util.List;
 
-/** Computes PSP Program 8 three-variable least-squares regression and 70% PI. */
+
 public final class RegressionCalculator {
     private final GaussianElimination solver;
     public RegressionCalculator() { this(new GaussianElimination()); }

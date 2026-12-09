@@ -1,6 +1,6 @@
 package org.psp.regression;
 
-/** One historical observation: added, reused, modified LOC and development hours. */
+
 public record ProjectData(double added, double reused, double modified, double hours) {
     public ProjectData {
         if (!Double.isFinite(added) || !Double.isFinite(reused) || !Double.isFinite(modified) || !Double.isFinite(hours))

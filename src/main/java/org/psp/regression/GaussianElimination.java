@@ -1,6 +1,6 @@
 package org.psp.regression;
 
-/** Partial-pivoting Gaussian elimination with back substitution. */
+
 public final class GaussianElimination {
     private static final double EPSILON = 1e-12;
 

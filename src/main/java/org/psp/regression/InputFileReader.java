@@ -6,7 +6,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Reads comma, semicolon, tab, or whitespace separated numeric rows. */
 public final class InputFileReader {
     public InputData read(Path path) throws IOException {
         if (path == null || !Files.isRegularFile(path)) throw new IllegalArgumentException("Seleccione un archivo existente.");
