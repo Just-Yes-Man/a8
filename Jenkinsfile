@@ -1,14 +1,26 @@
-pipeline {
-    agent any
-    stages {
-        stage('Build and test') {
-            steps { sh 'mvn --batch-mode clean verify' }
+try {
+    stage('Build') {
+        checkout scm
+        sh 'mvn -B -ntp -DskipTests clean package'
+    }
+
+    stage('Test') {
+        try {
+            sh 'mvn -B -ntp verify'
+        } finally {
+            junit testResults: 'target/surefire-reports/TEST-*.xml',
+                    allowEmptyResults: true
         }
     }
-    post {
-        always {
-            junit 'target/surefire-reports/*.xml'
-            archiveArtifacts artifacts: 'target/psp-regression-1.0.0.jar', fingerprint: true, allowEmptyArchive: true
-        }
+
+    stage('Deliver') {
+        // La entrega de este proyecto es el JAR ejecutable generado en Build.
+        archiveArtifacts artifacts: 'target/psp-regression-1.0.0.jar',
+                allowEmptyArchive: false,
+                fingerprint: true
     }
+} finally {
+    archiveArtifacts artifacts: 'target/site/jacoco/**, target/*.jar',
+            allowEmptyArchive: true,
+            fingerprint: true
 }
