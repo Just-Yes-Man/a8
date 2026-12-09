@@ -1,4 +1,4 @@
-# Datos históricos: 
+# Datos históricos
 345,65,23,31.4
 168,18,18,14.6
 94,0,0,6.4
