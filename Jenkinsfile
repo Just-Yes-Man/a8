@@ -15,6 +15,8 @@ node {
         }
 
         stage('Deliver') {
+            sh 'java -jar target/psp-regression-1.0.0.jar datos/tabla-1.txt'
+            sh 'java -jar target/psp-regression-1.0.0.jar datos/tabla-3.txt'
             // La entrega de este proyecto es el JAR ejecutable generado en Build.
             archiveArtifacts artifacts: 'target/psp-regression-1.0.0.jar',
                     allowEmptyArchive: false,
